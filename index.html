@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECAI Community - OPEN MEMBER!</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #0b0033 0%, #1a0b4d 45%, #2d1b6e 100%);
+    color: white; padding: 20px; overflow-x: hidden;
+  }
+  .container { max-width: 420px; margin: 0 auto; text-align: center; }
+  h1 { font-size: 28px; margin: 15px 0 5px; }
+  h1 span { color: #c4b5fd; }
+  p.sub { opacity: 0.8; font-size: 14px; margin-bottom: 18px; }
+
+  /* FOTO + KARAKTER UDAH SATU DI SINI, GAK PAKE FILE PISAH */
+  .ecai-card {
+    background: linear-gradient(180deg, #3b1d8f, #1a0b4d);
+    border: 2px solid #a78bfa;
+    border-radius: 20px;
+    padding: 18px 14px 14px;
+    box-shadow: 0 0 30px #a78bfa;
+    position: relative;
+    overflow: hidden;
+    animation: melayangHalus 4s ease-in-out infinite alternate;
+  }
+  @keyframes melayangHalus {
+    0% { transform: translateY(0) rotate(-0.5deg) scale(1); }
+    50% { transform: translateY(-8px) rotate(0.5deg) scale(1.01); }
+    100% { transform: translateY(-14px) rotate(-0.3deg) scale(1.02); }
+  }
+  .ecai-card.ngomong { animation: ngomongHalus 0.6s ease-in-out infinite alternate; }
+  @keyframes ngomongHalus {
+    0% { transform: translateY(-5px) rotate(-1deg) scale(1); }
+    100% { transform: translateY(-10px) rotate(1deg) scale(1.03); }
+  }
+  .bulan { position: absolute; top: 10px; left: 12px; font-size: 36px; }
+  .planet { position: absolute; top: 12px; right: 12px; font-size: 36px; }
+  .bintang { position: absolute; color: white; font-size: 12px; animation: kedip 1.8s infinite alternate; }
+  @keyframes kedip { from { opacity: 0.2; } to { opacity: 1; } }
+  .eca-emoji { font-size: 110px; line-height: 1; display: block; margin: 10px 0 5px; filter: drop-shadow(0 0 15px #a78bfa); }
+  .open-badge {
+    display: inline-block; background: #facc15; color: #1e1b4b;
+    padding: 8px 16px; border-radius: 999px; font-weight: 900; font-size: 16px;
+    margin: 8px 0; box-shadow: 0 0 15px #facc15;
+  }
+  .yuk-gabung { font-size: 13px; opacity: 0.9; }
+
+  .bubble {
+    background: white; color: #1e1b4b;
+    padding: 14px; border-radius: 16px; border-bottom-left-radius: 4px;
+    font-size: 14px; line-height: 1.6; margin-top: 16px; text-align: left;
+  }
+  .btn {
+    margin-top: 12px; background: #7c3aed; color: white; border: none;
+    padding: 12px; border-radius: 999px; font-weight: bold; width: 100%;
+    font-size: 15px; cursor: pointer;
+  }
+  .btn-join {
+    margin-top: 10px; background: #22c55e; color: white;
+    padding: 13px; border-radius: 999px; font-weight: bold; width: 100%;
+    font-size: 15px; display: block; text-decoration: none;
+  }
+  .footer { margin-top: 18px; font-size: 12px; opacity: 0.6; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Selamat Datang di <span>ECAI</span> 🌌</h1>
+    <p class="sub">Komunitas Astronomi + Bikin Konten</p>
+
+    <!-- SEMUA UDAH NYATU DI SINI, GAK ADA FILE FOTO PISAH -->
+    <div class="ecai-card" id="ecaiCard">
+      <div class="bulan">🌙</div>
+      <div class="planet">🪐</div>
+      <div class="bintang" style="top:50px; left:30px;">✦</div>
+      <div class="bintang" style="top:40px; right:45px; animation-delay:0.5s;">✦</div>
+      <div class="bintang" style="top:90px; left:55px; animation-delay:1s;">✦</div>
+      <div class="bintang" style="top:85px; right:60px; animation-delay:0.3s;">✦</div>
+      <span class="eca-emoji">👦💜</span>
+      <div style="font-weight:900; font-size:18px;">ECA - Maskot ECAI</div>
+      <div style="font-size:13px; opacity:0.8;">Hoodie Ungu Bintang • ECAI Community</div>
+      <div class="open-badge">✨ ECAI OPEN MEMBER! ✨</div>
+      <div class="yuk-gabung">🎀 YUK GABUNG! 🎀</div>
+    </div>
+
+    <div class="bubble" id="ecaiText">Halo guys! Gw Eca! ECAI lagi OPEN MEMBER loh! Klik tombol di bawah biar gw jelasin!</div>
+
+    <button class="btn" onclick="ecaiNgomong()">▶️ Dengerin Penjelasan Eca</button>
+
+    <!-- LINK GRUP WA LU UDAH GW MASUKIN, PENCET LANGSUNG MASUK GRUP! -->
+    <a href="https://chat.whatsapp.com/DaXQt0IlpqC7Rwv2wEG6WR?s=cl&p=a&iam=2" class="btn-join" target="_blank">🚀 GABUNG ECAI SEKARANG - GRATIS!</a>
+
+    <div class="footer">ECAI Community - 2026 - Dibuat dengan ❤️</div>
+  </div>
+
+<script>
+  const teksECAI = "Halo guys! Kenalan yuk, gw Eca dari ECAI Community! Gw mau kasih kabar penting nih! Komunitas grup ECAI lagi OPEN MEMBER! Buat kalian anak muda yang suka astronomi dan suka bikin konten, yuk gabung sekarang! Di ECAI kita belajar astronomi bareng, bikin konten bareng, dan dapet temen baru dari seluruh Indonesia! Slotnya terbatas loh! Yuk gabung ECAI sekarang, link di bawah! Gratis!";
+  function ecaiNgomong(){
+    document.getElementById('ecaiText').textContent = teksECAI;
+    const card = document.getElementById('ecaiCard');
+    card.classList.add('ngomong');
+    const suara = new SpeechSynthesisUtterance(teksECAI);
+    suara.lang = 'id-ID';
+    suara.rate = 1;
+    suara.pitch = 1.1;
+    suara.onend = ()=> card.classList.remove('ngomong');
+    speechSynthesis.cancel();
+    speechSynthesis.speak(suara);
+  }
+</script>
+</body>
+</html>
